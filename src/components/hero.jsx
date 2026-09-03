@@ -17,14 +17,6 @@ const socialLinks = [
   },
 ];
 
-const readout = [
-  { key: "service", value: "manush-prajwal" },
-  { key: "role", value: "founding eng, atlas bill" },
-  { key: "stack", value: "node · nestjs · postgres · aws" },
-  { key: "hackathons", value: "4x winner" },
-  { key: "papers", value: "11 published" },
-];
-
 export function Hero() {
   return (
     <section
@@ -55,7 +47,7 @@ export function Hero() {
               I build scalable backend systems, cloud infrastructure, and
               AI-powered applications with Node.js, NestJS, PostgreSQL,
               Docker, and AWS. Founding Engineer of Atlas Bill, a
-              multi-tenant retail ERP serving 26 stores. 4x hackathon winner
+              multi-tenant retail ERP serving 26 stores. 5x hackathon winner
               and author of 11 research publications.
             </p>
 
@@ -103,36 +95,18 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
           >
             <div className="panel overflow-hidden shadow-2xl shadow-black/40">
-              <div className="flex items-center gap-2 px-4 py-3 border-b border-line bg-surface-raised">
-                <span className="w-2.5 h-2.5 rounded-full bg-ink-faint/40" />
-                <span className="w-2.5 h-2.5 rounded-full bg-ink-faint/40" />
-                <span className="w-2.5 h-2.5 rounded-full bg-ink-faint/40" />
-                <span className="ml-3 data-label">status.sh</span>
-              </div>
-
-              <div className="p-6 font-mono text-sm">
-                <div className="flex items-center gap-2 mb-5">
-                  <span className="relative flex h-2.5 w-2.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-signal opacity-60" />
-                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-signal" />
-                  </span>
-                  <span className="text-signal">operational</span>
-                  <span className="text-ink-faint ml-auto">open to work</span>
-                </div>
-
-                <dl className="space-y-3">
-                  {readout.map((row) => (
-                    <div
-                      key={row.key}
-                      className="flex items-baseline justify-between gap-4 pb-3 border-b border-line/60 last:border-0 last:pb-0"
-                    >
-                      <dt className="text-ink-faint shrink-0">{row.key}</dt>
-                      <dd className="text-ink text-right truncate">
-                        {row.value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
+              <img
+                src="/achivements/achievement-4.jpg"
+                alt="On Stage — Gen AI Exchange Hackathon, Google Cloud × Hack2skill"
+                className="w-full h-auto object-cover"
+              />
+              <div className="p-4 border-t border-line bg-surface-raised">
+                <p className="font-mono text-sm text-ink font-semibold">
+                  On Stage — Gen AI Exchange Hackathon
+                </p>
+                <p className="text-xs text-signal mt-1">
+                  Google Cloud × Hack2skill
+                </p>
               </div>
             </div>
           </motion.div>

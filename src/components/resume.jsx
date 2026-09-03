@@ -14,7 +14,7 @@ const education = [
     achievements: [
       "Author of 11 published research papers",
       "3rd Runner-up · Google GenAI Exchange Hackathon 2025",
-      "4x hackathon winner across national and inter-collegiate events",
+      "5x hackathon winner across national and inter-collegiate events",
     ],
   },
   {

@@ -16,6 +16,22 @@ import { papers } from "@/lib/papers";
 export function Achievements() {
   const achievements = [
     {
+      image: "/achivements/databricks-1.jpeg",
+      title: "Winner — Databricks Hackathon",
+      organization: "Databricks",
+      description:
+        "Secured 1st place at the Databricks Hackathon, recognized as the winning team for our solution built on the Databricks platform.",
+      tag: "winner",
+    },
+    {
+      image: "/achivements/databricks-2.jpeg",
+      title: "Winning Moment — Databricks Hackathon",
+      organization: "Databricks",
+      description:
+        "Celebrating the win on stage after being announced as the winner of the Databricks Hackathon.",
+      tag: "winner",
+    },
+    {
       image: "/achivements/achievement-4.jpg",
       title: "On Stage — Gen AI Exchange Hackathon",
       organization: "Google Cloud × Hack2skill",

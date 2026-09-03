@@ -14,7 +14,7 @@ const skills = [
 
 const stats = [
   { value: "11", label: "research publications" },
-  { value: "4x", label: "hackathon winner" },
+  { value: "5x", label: "hackathon winner" },
   { value: "₹104K", label: "atlas bill revenue in 47 days" },
   { value: "26+", label: "stores on atlas bill" },
 ];
@@ -94,7 +94,8 @@ export function About() {
                 and secure computing architectures.
               </p>
               <p className="text-ink-dim leading-relaxed mb-6">
-                I'm a 4x hackathon winner, most recently recognized as 3rd
+                I'm a 5x hackathon winner, most recently taking first place
+                at the Databricks Hackathon, and previously recognized as 3rd
                 runner-up at the Google Cloud Gen AI Exchange Hackathon 2025
                 — a national-scale event that engaged 278K+ developers,
                 reached 750K+ innovators, and received 4,457 prototype
