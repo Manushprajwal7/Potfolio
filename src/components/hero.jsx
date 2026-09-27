@@ -47,7 +47,7 @@ export function Hero() {
               I build scalable backend systems, cloud infrastructure, and
               AI-powered applications with Node.js, NestJS, PostgreSQL,
               Docker, and AWS. Founding Engineer of Atlas Bill, a
-              multi-tenant retail ERP serving 26 stores. 5x hackathon winner
+              multi-tenant retail ERP serving 26 stores. 7x hackathon winner
               and author of 11 research publications.
             </p>
 

@@ -13,8 +13,8 @@ const education = [
       "Expected May 2027. Relevant coursework: Distributed Systems, Database Management Systems, Operating Systems, Machine Learning.",
     achievements: [
       "Author of 11 published research papers",
-      "3rd Runner-up · Google GenAI Exchange Hackathon 2025",
-      "5x hackathon winner across national and inter-collegiate events",
+      "1st Place · TrueFoundry & Overall Winner · Emberground Hackathon",
+      "7x hackathon winner across national and inter-collegiate events",
     ],
   },
   {
@@ -49,10 +49,24 @@ const experience = [
 
 const achievements = [
   {
-    title: "4x Hackathon Winner",
+    title: "1st Place Winner — TrueFoundry Hackathon 2026",
+    year: "2026",
+    description:
+      "Won ₹1,00,000 grand prize at TrueFoundry 'Build Agents That Act' Hackathon supported by OpenAI and AWS.",
+    category: "competition",
+  },
+  {
+    title: "Overall Winner — Emberground Hackathon",
+    year: "2026",
+    description:
+      "Selected as the top project and overall winner among all competing teams at Startup School by iQue.",
+    category: "competition",
+  },
+  {
+    title: "7x Hackathon Winner",
     year: "2023 – present",
     description:
-      "Wins at Google, BNMIT, RNSIT, and TOCE hackathons — certificates verified on IEEE Xplore.",
+      "Wins at TrueFoundry, Emberground, Databricks, Google, BNMIT, RNSIT, and TOCE hackathons.",
     category: "competition",
   },
   {

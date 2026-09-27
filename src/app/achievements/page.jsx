@@ -16,6 +16,46 @@ import { papers } from "@/lib/papers";
 export default function AchievementsPage() {
   const achievements = [
     {
+      image: "/achivements/tf1.jpeg",
+      title: "Winner — TrueFoundry Hackathon 2026",
+      organization: "TrueFoundry × OpenAI × AWS",
+      description:
+        "Secured 1st place and the ₹1,00,000 grand prize at the TrueFoundry 'Build Agents That Act' Hackathon 2026, building autonomous AI agent systems.",
+      tag: "₹1,00,000 prize",
+      category: "Hackathon",
+      date: "2026",
+    },
+    {
+      image: "/achivements/tf2.jpeg",
+      title: "Winning Moment — TrueFoundry Hackathon 2026",
+      organization: "TrueFoundry × OpenAI × AWS",
+      description:
+        "Celebrating on stage with the TrueFoundry team and fellow winners after taking 1st place at the 'Build Agents That Act' Hackathon.",
+      tag: "winner",
+      category: "Hackathon",
+      date: "2026",
+    },
+    {
+      image: "/achivements/emberground1.jpeg",
+      title: "Overall Winner — Emberground Hackathon",
+      organization: "Emberground",
+      description:
+        "Awarded Overall Winner at the Emberground Hackathon, selected as the top project among all competing teams at Startup School by iQue.",
+      tag: "overall winner",
+      category: "Hackathon",
+      date: "2026",
+    },
+    {
+      image: "/achivements/emberground2.jpeg",
+      title: "Winning Team — Emberground Hackathon",
+      organization: "Emberground",
+      description:
+        "Celebrating the overall victory with team members after being named the winning project at the Emberground Hackathon.",
+      tag: "winner",
+      category: "Hackathon",
+      date: "2026",
+    },
+    {
       image: "/achivements/databricks-1.jpeg",
       title: "Winner — Databricks Hackathon",
       organization: "Databricks",
