@@ -1,58 +1,74 @@
 "use client";
 
-import { Github, Linkedin, Twitter, Instagram } from "lucide-react";
+import Link from "next/link";
+import {
+  GithubLogo,
+  LinkedinLogo,
+  XLogo,
+  InstagramLogo,
+  ArrowUp,
+} from "@phosphor-icons/react";
+import { profile } from "@/lib/portfolio-data";
 
-const socials = [
-  {
-    href: "https://github.com/Manushprajwal7",
-    icon: Github,
-    label: "GitHub",
-  },
-  {
-    href: "https://www.linkedin.com/in/manush-prajwal-16a883294/",
-    icon: Linkedin,
-    label: "LinkedIn",
-  },
-  {
-    href: "https://twitter.com/_manushprajwal",
-    icon: Twitter,
-    label: "Twitter",
-  },
-  {
-    href: "https://www.instagram.com/manushprajwal._",
-    icon: Instagram,
-    label: "Instagram",
-  },
+const socialLinks = [
+  { href: profile.links.github, label: "GitHub", Icon: GithubLogo },
+  { href: profile.links.linkedin, label: "LinkedIn", Icon: LinkedinLogo },
+  { href: profile.links.twitter, label: "X / Twitter", Icon: XLogo },
+  { href: profile.links.instagram, label: "Instagram", Icon: InstagramLogo },
 ];
 
 export function Footer() {
   return (
-    <footer className="bg-[#0a0c0f] py-10 border-t border-line">
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-2 font-mono text-xs text-ink-faint">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-signal opacity-60 animate-ping" />
-              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-signal" />
-            </span>
-            © {new Date().getFullYear()} manush prajwal — built with node,
-            next.js & care
-          </div>
+    <footer className="border-t border-line bg-canvas py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div className="space-y-1.5">
+          <p className="font-mono text-sm font-semibold text-ink">
+            {profile.name}
+          </p>
+          <p className="text-sm text-ink-dim">
+            AI Engineering Intern at Vegapay. Built with Next.js and Tailwind CSS.
+          </p>
+        </div>
 
-          <div className="flex gap-3">
-            {socials.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 border border-line rounded-md text-ink-dim hover:text-signal hover:border-signal/40 transition-colors"
-                aria-label={social.label}
-              >
-                <social.icon size={18} />
-              </a>
-            ))}
-          </div>
+        <div className="flex flex-wrap items-center gap-5 text-sm text-ink-dim">
+          <Link href="/#experience" className="hover:text-ink transition-colors">
+            Experience
+          </Link>
+          <Link href="/#projects" className="hover:text-ink transition-colors">
+            Projects
+          </Link>
+          <Link href="/achievements" className="hover:text-ink transition-colors">
+            Achievements
+          </Link>
+          <Link href="/papers" className="hover:text-ink transition-colors">
+            Papers
+          </Link>
+          <Link href="/#contact" className="hover:text-ink transition-colors">
+            Contact
+          </Link>
+        </div>
+
+        <div className="flex items-center gap-2.5">
+          {socialLinks.map(({ href, label, Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              className="tactile-press p-2.5 rounded-lg border border-line bg-surface text-ink-dim hover:text-signal hover:border-signal/40"
+            >
+              <Icon size={18} weight="regular" />
+            </a>
+          ))}
+
+          <a
+            href="#top"
+            aria-label="Back to top"
+            className="tactile-press p-2.5 rounded-lg border border-line bg-surface text-ink-dim hover:text-ink"
+          >
+            <ArrowUp size={18} weight="regular" />
+          </a>
         </div>
       </div>
     </footer>

@@ -1,251 +1,236 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Github, ExternalLink, Sparkles } from "lucide-react";
+import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  GithubLogo,
+  ArrowUpRight,
+  CheckCircle,
+} from "@phosphor-icons/react";
+import {
+  flagshipProjects,
+  additionalProjects,
+} from "@/lib/portfolio-data";
+import { ArchitectureFlow } from "@/components/architecture-flow";
 
-const projects = [
-  {
-    title: "AWS CloudPilot — Agentic FinOps & Infrastructure Optimizer",
-    description:
-      "An agentic system that analyzes AWS infrastructure metrics and generates Terraform-based right-sizing recommendations, identifying estimated cloud cost-saving opportunities of up to 30–40% in simulated workloads.",
-    image: "/aws-cloudpilot.png",
-    github: "https://github.com/Manushprajwal7",
-    live: "#",
-    tools: ["Terraform", "AWS SDK", "CloudWatch", "Prometheus", "Agentic AI"],
-    featured: true,
-    metric: "30-40% cost savings",
-    highlights: [
-      "Four-stage agentic workflow",
-      "Cost-anomaly & idle-resource detection",
-      "Sandboxed Terraform execution",
-      "Human approval gates & rollback",
-    ],
-  },
-  {
-    title: "Atlas Bill — Multi-Tenant Retail ERP Platform",
-    description:
-      "A production retail ERP onboarded by 26 supermarkets across Karnataka and Tamil Nadu, generating ₹104K in revenue within 47 days and processing over ₹600K in monthly transaction value across billing, inventory, CRM, and audit workflows.",
-    image: "/edibio.png",
-    github: "https://github.com/Manushprajwal7",
-    live: "#",
-    tools: ["Node.js", "PostgreSQL", "Docker", "AWS", "Multi-Tenant"],
-    featured: true,
-    metric: "₹104K in 47 days",
-    highlights: [
-      "26+ stores onboarded",
-      "₹600K+ monthly transaction volume",
-      "-65% manual operational effort",
-      "Multi-tenant backend architecture",
-    ],
-  },
-  {
-    title: "Student Hub",
-    description:
-      "Designed and implemented a microservice-based backend architecture using NestJS. Services were split by domain (jobs, issues, announcements, resources) and communicated via REST and event-driven patterns. The system supports 1,300+ daily users.",
-    image: "/studenthub.png",
-    github: "https://github.com/Manushprajwal7/student-hub-V2",
-    live: "https://student-hub-mp.vercel.app/",
-    tools: ["NestJS", "Node.js", "PostgreSQL", "Kafka"],
-    featured: true,
-    metric: "1.3K+ DAU",
-    highlights: [
-      "Microservice architecture",
-      "Domain-driven design",
-      "Event-driven communication",
-      "Scalable backend systems",
-    ],
-  },
-  {
-    title: "Cement Mind AI",
-    description:
-      "AI Operating Workbench for raw material and logistics automation with an autonomous real-time cement quality detection and correction system.",
-    image: "/cementmind.png",
-    github: "https://github.com/Manushprajwal7/cementmindAI",
-    live: "https://cementmindai.vercel.app/",
-    tools: ["React", "Event-driven communication", "Apache Kafka", "Machine Learning"],
-    featured: false,
-    metric: "real-time",
-    highlights: [
-      "Real-time quality detection",
-      "Logistics automation",
-      "Event-driven pipelines",
-      "Machine learning",
-    ],
-  },
-  {
-    title: "Tour India",
-    description:
-      "A comprehensive travel platform for Indian tourists, offering detailed destination information, accessibility ratings, user reviews, and interactive maps. Features mobile-responsive design and seamless navigation.",
-    image: "/tourindia.png",
-    github: "https://github.com/Manushprajwal7/tour-india",
-    live: "https://www.tourindia24.com/",
-    tools: ["React", "Node.js", "PostgreSQL", "Express.js"],
-    featured: false,
-    metric: "live",
-    highlights: [
-      "Detailed destination information",
-      "Accessibility ratings",
-      "User reviews",
-      "Interactive maps",
-    ],
-  },
-  {
-    title: "Secure Net",
-    description:
-      "A comprehensive Intrusion Detection System with real-time network monitoring, threat analysis, and an advanced web dashboard for cybersecurity professionals.",
-    image: "/securenet.png",
-    github: "https://github.com/Manushprajwal7/Secure-Net-?tab=readme-ov-file",
-    live: "#",
-    tools: ["PyShark", "Machine Learning", "Real-time Analytics", "Web Dashboard"],
-    featured: false,
-    metric: "IDS",
-    highlights: [
-      "Real-time monitoring",
-      "Threat analysis",
-      "Intrusion detection",
-      "Web dashboard",
-    ],
-  },
-];
+export function ProjectsSection() {
+  const reduceMotion = useReducedMotion();
 
-export function Projects() {
   return (
     <section
       id="projects"
-      className="py-24 bg-[#0a0c0f] relative overflow-hidden"
+      className="py-20 lg:py-28 bg-canvas border-b border-line"
     >
-      <div className="container mx-auto px-6 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="mb-14 max-w-2xl"
-        >
-          <p className="eyebrow mb-4">$ ls projects/</p>
-          <h2 className="font-mono text-3xl md:text-4xl font-semibold text-ink mb-5">
-            Selected work
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="max-w-2xl mb-14">
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink mb-4">
+            Selected Systems
           </h2>
-          <p className="text-lg text-ink-dim leading-relaxed">
-            Agentic cloud tooling, multi-tenant ERP platforms, and backend services
-            built to run in production, not just in a demo.
+          <p className="text-base text-ink-dim leading-relaxed max-w-[65ch]">
+            Multi-agent voice operators, multi-tenant retail infrastructure, and
+            production cloud tooling designed for reliability under real load.
           </p>
-        </motion.div>
+        </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project, index) => (
-            <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
-              viewport={{ once: true }}
-              className="panel overflow-hidden hover:border-signal/40 transition-colors duration-300 flex flex-col"
-            >
-              <div className="relative overflow-hidden border-b border-line">
-                {project.image ? (
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-44 object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-44 bg-surface-raised flex flex-col items-center justify-center gap-2 px-6 text-center">
-                    <Sparkles className="text-ink-faint" size={24} />
-                    <span className="text-ink font-medium leading-snug">
-                      {project.title}
-                    </span>
-                  </div>
-                )}
-                <div className="absolute top-3 right-3 flex gap-2">
-                  {project.featured && (
-                    <span className="px-2.5 py-1 bg-[#0a0c0f]/80 backdrop-blur-sm text-amber text-xs font-mono rounded border border-amber/30">
-                      featured
-                    </span>
-                  )}
-                </div>
-                <div className="absolute bottom-3 left-3 font-mono text-xs text-signal bg-[#0a0c0f]/80 backdrop-blur-sm px-2.5 py-1 rounded border border-signal/20">
-                  {project.metric}
-                </div>
-              </div>
+        {/* Two flagship editorial case studies (alternating split, capped at 2) */}
+        <div className="space-y-12 mb-16">
+          {flagshipProjects.map((project, index) => {
+            const mediaFirst = index % 2 === 1;
+            return (
+              <motion.article
+                key={project.id}
+                initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
+                className="surface-panel overflow-hidden grid grid-cols-1 lg:grid-cols-12"
+              >
+                <div
+                  className={`lg:col-span-6 bg-surface-raised flex flex-col justify-between border-b lg:border-b-0 border-line ${
+                    mediaFirst
+                      ? "lg:order-1 lg:border-r"
+                      : "lg:order-2 lg:border-l"
+                  }`}
+                >
+                  <ArchitectureFlow variant={project.id} />
 
-              <div className="p-6 flex flex-col flex-1">
-                <h3 className="font-mono font-semibold text-ink mb-2">
-                  {project.title}
-                </h3>
-                <p className="text-ink-dim mb-4 line-clamp-3 text-sm leading-relaxed">
-                  {project.description}
-                </p>
-
-                <div className="mb-4">
-                  <p className="data-label mb-2">key features</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.highlights.slice(0, 3).map((highlight) => (
-                      <span
-                        key={highlight}
-                        className="px-2 py-1 bg-surface-raised text-ink-dim text-xs rounded border border-line"
+                  <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-line bg-surface">
+                    {project.metrics.map((metric, mIdx) => (
+                      <div
+                        key={metric.label}
+                        className={`p-4 ${
+                          mIdx < project.metrics.length - 1
+                            ? "border-b sm:border-b-0 sm:border-r border-line"
+                            : ""
+                        }`}
                       >
-                        {highlight}
-                      </span>
+                        <p className="font-mono text-base font-semibold text-signal">
+                          {metric.value}
+                        </p>
+                        <p className="text-xs text-ink-dim mt-0.5">
+                          {metric.label}
+                        </p>
+                      </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5 mb-6">
-                  {project.tools.map((tool) => (
-                    <span
-                      key={tool}
-                      className="px-2 py-1 text-ink-faint text-xs font-mono border border-line rounded"
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
+                <div
+                  className={`lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between ${
+                    mediaFirst ? "lg:order-2" : "lg:order-1"
+                  }`}
+                >
+                  <div>
+                    <h3 className="text-2xl font-semibold tracking-tight text-ink mb-1.5">
+                      {project.title}
+                    </h3>
+                    <p className="font-mono text-xs text-signal mb-4">
+                      {project.subtitle}
+                    </p>
+                    <p className="text-sm text-ink-dim leading-relaxed mb-6">
+                      {project.summary}
+                    </p>
 
-                <div className="flex gap-3 mt-auto">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-4 py-2 border border-line text-ink hover:border-signal/40 hover:text-signal rounded-md transition-colors flex-1 justify-center text-sm"
-                  >
-                    <Github size={16} />
-                    Code
-                  </a>
-                  {project.live && project.live !== "#" && (
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-2 bg-signal text-[#0a0c0f] rounded-md hover:bg-signal/90 transition-colors flex-1 justify-center text-sm font-semibold"
-                    >
-                      <ExternalLink size={16} />
-                      Live
-                    </a>
-                  )}
+                    <ul className="space-y-3 mb-6">
+                      {project.points.map((point) => (
+                        <li
+                          key={point}
+                          className="flex items-start gap-2.5 text-sm text-ink-dim leading-relaxed"
+                        >
+                          <CheckCircle
+                            size={16}
+                            weight="regular"
+                            className="text-signal shrink-0 mt-0.5"
+                          />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="pt-5 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2.5 py-1 rounded-md bg-surface-raised border border-line font-mono text-xs text-ink-dim"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flex items-center gap-2.5 shrink-0">
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="tactile-press inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-line bg-surface-raised text-xs font-semibold text-ink hover:border-signal/50 hover:text-signal whitespace-nowrap"
+                      >
+                        <GithubLogo size={15} weight="regular" />
+                        Source
+                      </a>
+                      {project.live && (
+                        <a
+                          href={project.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="tactile-press inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-signal text-signal-fg text-xs font-semibold hover:opacity-90 whitespace-nowrap"
+                        >
+                          Live
+                          <ArrowUpRight size={14} weight="bold" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+              </motion.article>
+            );
+          })}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          viewport={{ once: true }}
-          className="text-center mt-14"
-        >
-          <a
-            href="https://github.com/Manushprajwal7"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 px-6 py-3.5 border border-line text-ink font-semibold rounded-md hover:border-signal/40 hover:text-signal transition-colors duration-200"
-          >
-            <Github size={18} />
-            View more on GitHub
-          </a>
-        </motion.div>
+        {/* Secondary Projects: 2-column architectural grid (distinct from 3-col slop) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {additionalProjects.map((project, idx) => (
+            <motion.article
+              key={project.title}
+              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.45,
+                delay: idx * 0.05,
+                ease: [0.23, 1, 0.32, 1],
+              }}
+              className="surface-panel overflow-hidden flex flex-col"
+            >
+              <div className="relative aspect-[16/9] w-full bg-surface-raised border-b border-line">
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+
+              <div className="p-6 flex flex-col flex-1 justify-between">
+                <div>
+                  <div className="flex items-baseline justify-between gap-4 mb-1.5">
+                    <h3 className="text-lg font-semibold text-ink">
+                      {project.title}
+                    </h3>
+                    <span className="font-mono text-xs text-signal shrink-0">
+                      {project.metric}
+                    </span>
+                  </div>
+                  <p className="text-xs font-mono text-ink-faint mb-3">
+                    {project.subtitle}
+                  </p>
+                  <p className="text-sm text-ink-dim leading-relaxed mb-5">
+                    {project.description}
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.stack.map((item) => (
+                      <span
+                        key={item}
+                        className="px-2 py-0.5 rounded-md bg-surface-raised border border-line font-mono text-[11px] text-ink-dim"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0">
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="tactile-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line bg-surface-raised text-xs font-semibold text-ink hover:border-signal/50 hover:text-signal whitespace-nowrap"
+                    >
+                      <GithubLogo size={14} weight="regular" />
+                      Code
+                    </a>
+                    {project.live && (
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="tactile-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-signal text-signal-fg text-xs font-semibold hover:opacity-90 whitespace-nowrap"
+                      >
+                        Live
+                        <ArrowUpRight size={14} weight="bold" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </motion.article>
+          ))}
+        </div>
       </div>
     </section>
   );

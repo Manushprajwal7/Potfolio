@@ -1,27 +1,26 @@
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "../components/theme-provider";
 import { Navigation } from "../components/navigation";
 import { Footer } from "../components/footer";
+import { Toaster } from "sonner";
 
-const plexSans = IBM_Plex_Sans({
+const geistSans = Geist({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
 
-const plexMono = IBM_Plex_Mono({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   variable: "--font-mono",
   display: "swap",
 });
 
 export const metadata = {
-  title: "Manush Prajwal — Backend Engineer",
+  title: "Manush Prajwal | AI Systems & Backend Engineer",
   description:
-    "Portfolio of Manush Prajwal, a software engineer building scalable backend systems, cloud infrastructure, and AI-powered applications with Node.js, NestJS, PostgreSQL, Docker, and AWS.",
+    "Portfolio of Manush Prajwal, AI Engineering Intern at Vegapay, 7x hackathon winner, Linux kernel fs contributor, and founder of Atlas Bill.",
 };
 
 export default function RootLayout({ children }) {
@@ -44,7 +43,7 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body className={`${plexSans.variable} ${plexMono.variable} font-sans`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} font-sans`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
@@ -52,8 +51,15 @@ export default function RootLayout({ children }) {
           disableTransitionOnChange
         >
           <Navigation />
-          <main className="min-h-screen">{children}</main>
+          <main className="min-h-[100dvh] bg-canvas text-ink">{children}</main>
           <Footer />
+          <Toaster
+            position="bottom-right"
+            toastOptions={{
+              className:
+                "bg-surface text-ink border border-line font-sans rounded-lg shadow-lg",
+            }}
+          />
         </ThemeProvider>
       </body>
     </html>
