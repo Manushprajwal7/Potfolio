@@ -53,10 +53,11 @@ export function RecognitionSection() {
           >
             <div className="relative aspect-[4/3] w-full bg-surface-raised border-b border-line">
               <Image
-                src="/achivements/emberground1.jpeg"
-                alt="Emberground Hackathon Overall Winner team photo"
+                src="/achivements/databricks-2.jpeg"
+                alt="Databricks Hackathon winning team holding INR 50,000 winner cheque"
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"
+                style={{ objectPosition: "50% 42%" }}
                 className="object-cover"
               />
             </div>
@@ -121,9 +122,13 @@ export function RecognitionSection() {
                   </p>
                 </div>
 
-                <div className="px-4 py-3 rounded-lg border border-line bg-surface font-mono text-xs text-ink shrink-0">
-                  subsystem: linux/fs/
-                </div>
+                <Link
+                  href="/open-source"
+                  className="tactile-press inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-line bg-surface text-xs font-semibold text-signal hover:border-signal/50 shrink-0 w-fit"
+                >
+                  View all kernel patches
+                  <ArrowRight size={14} weight="bold" />
+                </Link>
               </div>
             </motion.div>
 

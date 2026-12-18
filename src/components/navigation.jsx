@@ -17,6 +17,7 @@ const navLinks = [
   { href: "/#experience", label: "Experience" },
   { href: "/#projects", label: "Projects" },
   { href: "/#capabilities", label: "Skills" },
+  { href: "/open-source", label: "Open Source Contributions" },
   { href: "/achievements", label: "Achievements" },
   { href: "/papers", label: "Papers" },
   { href: "/#contact", label: "Contact" },
@@ -48,7 +49,7 @@ export function Navigation() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7 text-sm text-ink-dim"
+          className="hidden lg:flex items-center gap-4 xl:gap-6 text-[13px] xl:text-sm text-ink-dim"
         >
           {navLinks.map((item) => (
             <Link
@@ -61,7 +62,7 @@ export function Navigation() {
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-2.5 shrink-0">
+        <div className="hidden lg:flex items-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={toggleTheme}
@@ -86,7 +87,7 @@ export function Navigation() {
           </a>
         </div>
 
-        <div className="flex md:hidden items-center gap-2">
+        <div className="flex lg:hidden items-center gap-2">
           <button
             type="button"
             onClick={toggleTheme}
@@ -119,7 +120,7 @@ export function Navigation() {
             animate={{ opacity: 1, y: 0 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-            className="md:hidden border-b border-line bg-canvas/95 backdrop-blur-md"
+            className="lg:hidden border-b border-line bg-canvas/95 backdrop-blur-md"
           >
             <div className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1">
               {navLinks.map((item) => (

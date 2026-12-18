@@ -37,6 +37,9 @@ export function Footer() {
           <Link href="/#projects" className="hover:text-ink transition-colors">
             Projects
           </Link>
+          <Link href="/open-source" className="hover:text-ink transition-colors">
+            Open Source Contributions
+          </Link>
           <Link href="/achievements" className="hover:text-ink transition-colors">
             Achievements
           </Link>
