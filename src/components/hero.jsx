@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, EnvelopeSimple } from "@phosphor-icons/react";
+import { ArrowRight, EnvelopeSimple, FileText } from "@phosphor-icons/react";
 import { profile } from "@/lib/portfolio-data";
 
 export function Hero() {
@@ -48,6 +48,16 @@ export function Hero() {
               >
                 <EnvelopeSimple size={16} weight="regular" />
                 Contact
+              </a>
+
+              <a
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="tactile-press inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-line bg-surface text-ink text-sm font-semibold hover:border-signal/50 hover:text-signal whitespace-nowrap"
+              >
+                <FileText size={16} weight="regular" />
+                View resume
               </a>
             </div>
           </motion.div>

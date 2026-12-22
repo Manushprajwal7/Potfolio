@@ -12,6 +12,7 @@ import {
   GithubLogo,
   LinkedinLogo,
   XLogo,
+  DownloadSimple,
 } from "@phosphor-icons/react";
 import { toast } from "sonner";
 import { profile } from "@/lib/portfolio-data";
@@ -196,6 +197,17 @@ export function Contact() {
                     Twitter
                   </a>
                 </div>
+              </div>
+
+              <div className="pt-5 border-t border-line">
+                <a
+                  href={profile.resumeUrl}
+                  download="MP_Resume.pdf"
+                  className="tactile-press w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-signal text-signal-fg text-xs font-semibold hover:opacity-90 whitespace-nowrap"
+                >
+                  <DownloadSimple size={16} weight="bold" />
+                  Download resume
+                </a>
               </div>
             </div>
           </motion.div>
